@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>claude
+        
+    </title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">🌸 BloomBox</h1>
+                <div class="header-actions">
+                    <button class="admin-btn" id="adminBtn" title="Admin Panel">⚙️</button>
+                    <button class="cart-btn" id="cartBtn">
+                        <span class="cart-icon">🛒</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Fresh Flowers, Delivered to Your Door</h2>
+            <p>Handpicked blooms for every occasion</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">Our Collection</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically loaded here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3>Admin Login</h3>
+                <button class="close-modal" id="closeAdminLogin">&times;</button>
+            </div>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" required placeholder="Enter admin password">
+                    <small class="form-hint">Default: admin123</small>
+                </div>
+                <button type="submit" class="primary-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div class="modal" id="adminPanel">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Admin Panel - Manage Products</h3>
+                <button class="close-modal" id="closeAdminPanel">&times;</button>
+            </div>
+            <div class="admin-content">
+                <div class="admin-actions">
+                    <button class="primary-btn" id="addProductBtn">+ Add New Product</button>
+                    <button class="secondary-btn" id="exportDataBtn">📥 Export Data</button>
+                    <button class="secondary-btn" id="logoutBtn">Logout</button>
+                </div>
+                <div class="admin-products" id="adminProductsList">
+                    <!-- Admin products list -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="modal" id="productFormModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="productFormTitle">Add New Product</h3>
+                <button class="close-modal" id="closeProductForm">&times;</button>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label for="productTitle">Product Title *</label>
+                    <input type="text" id="productTitle" required placeholder="e.g., Red Roses Bouquet">
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Price (₹) *</label>
+                    <input type="number" id="productPrice" required min="1" placeholder="e.g., 599">
+                </div>
+                <div class="form-group">
+                    <label for="productImage">Image URL *</label>
+                    <input type="url" id="productImage" required placeholder="https://example.com/image.jpg">
+                    <small class="form-hint">Use image URLs from Unsplash, Pexels, or upload to image hosting</small>
+                </div>
+                <div class="form-group">
+                    <label>Image Preview</label>
+                    <div class="image-preview" id="imagePreview">
+                        <span class="preview-placeholder">Enter image URL to preview</span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Save Product</button>
+                    <button type="button" class="secondary-btn" id="cancelProductForm">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Delivery Details</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" required minlength="3" placeholder="John Doe">
+                    <span class="error-message" id="nameError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" required pattern="[0-9]{10}" placeholder="9876543210">
+                    <span class="error-message" id="phoneError"></span>
+                    <small class="form-hint">10-digit mobile number</small>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="john@example.com">
+                    <span class="error-message" id="emailError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="address">Delivery Address *</label>
+                    <textarea id="address" rows="3" required minlength="10" placeholder="House No., Street, Locality"></textarea>
+                    <span class="error-message" id="addressError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <input type="text" id="city" required placeholder="Mumbai">
+                    <span class="error-message" id="cityError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="pincode">Pincode *</label>
+                    <input type="text" id="pincode" required pattern="[0-9]{6}" placeholder="400001">
+                    <span class="error-message" id="pincodeError"></span>
+                    <small class="form-hint">6-digit pincode</small>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Special Instructions</label>
+                    <textarea id="notes" rows="2" placeholder="Any special delivery instructions (optional)"></textarea>
+                </div>
+                <div class="payment-info">
+                    <p><strong>Payment Method:</strong> Cash on Delivery</p>
+                </div>
+                <div class="order-summary">
+                    <h4>Order Summary</h4>
+                    <div id="orderItems"></div>
+                    <div class="order-total">
+                        <span>Total Amount:</span>
+                        <span id="orderTotal">₹0</span>
+                    </div>
+                </div>
+                <button type="submit" class="place-order-btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h3>Order Placed Successfully!</h3>
+            <p>Your flowers will be delivered soon. Thank you for shopping with BloomBox!</p>
+            <button class="continue-btn" id="continueBtn">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BloomBox. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
